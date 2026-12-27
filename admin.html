@@ -869,7 +869,7 @@ const DATA_V=1;
 /* Saved templates keep the version they were made with. When a new feature is added later, its default for old templates must be "off" or the old look, so no saved template changes. */
 const migrate=(x,v)=>{x={...x};return x};
 const merge=o=>({...DEF,ns:"1",...o,en:{...DEF.en,...(o&&o.en)},sh:{...DEF.sh,...(o&&o.sh)},fx:{...DEF.fx,...(o&&o.fx)},T:Object.fromEntries(Object.keys(DEF.T).map(k=>[k,{...DEF.T[k],...((o&&o.T)||{})[k]}]))});
-let d=merge({}),lang="km",editLang="km",opened=false,still=false,aud=null,viewMode=false,starMode=false,slideIndex=0,slideTimer=null,slidePlaying=false;
+let d=merge({}),lang="km",editLang="km",opened=false,still=false,aud=null,viewMode=false,starMode=false,slideIndex=0,slideTimer=null,slidePlaying=true;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const toast=m=>{$("#toast").textContent=m};const keep=()=>store.set("khmer-draft3",d);
 const kh=n=>lang==="en"?String(n):String(n).replace(/\d/g,x=>"០១២៣៤៥៦៧៨៩"[x]);
@@ -1666,13 +1666,14 @@ const [em,pw]=g.querySelectorAll('input'),msg=g.querySelector('small');
 g.querySelector('.pw button').onclick=()=>{pw.type=pw.type==='password'?'text':'password'};
 pw.onkeydown=e=>{if(e.key==='Enter')g.querySelector('.go').click()};
 const open=async u=>{if(!u)return false;if(u.id!==OWNER_UID){const r=await sb.from('staff').select('user_id').eq('user_id',u.id);if(r.error||!r.data.length)return false;
-const b=document.querySelector('#tsave');b.onclick=null;b.closest('.row').style.display='none'}g.remove();app.inert=false;window.tplSync(u.id===OWNER_UID);return true};
+const b=document.querySelector('#tsave');b.onclick=null;b.closest('.row').style.display='none'}if(!document.querySelector('#logout')){const o=document.createElement('button');o.id='logout';o.type='button';o.textContent='Log out';
+o.style.cssText='display:block;margin:20px auto 120px;padding:12px 32px;border-radius:99px;border:0;background:#6b2a5c;color:#fff;font-weight:700';
+o.onclick=async()=>{if(!confirm('Log out?'))return;o.disabled=true;try{await sb.auth.signOut()}catch(e){}location.reload()};app.after(o)}g.remove();app.inert=false;{const run=()=>window.tplSync(u.id===OWNER_UID);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()}return true};
 sb.auth&&sb.auth.getSession&&sb.auth.getSession().then(r=>open(r&&r.data&&r.data.session&&r.data.session.user)).catch(()=>{});
 g.querySelector('.go').onclick=async()=>{msg.textContent='...';try{const {data,error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
 if(error)throw error;if(!await open(data.user)){await sb.auth.signOut();msg.textContent='Admin only.'}}catch(e){msg.textContent=e.message||'Login failed'}};
 })();
 </script>
-<style id="no-anim">*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.cf:first-child{opacity:1!important;transform:none!important}.cin-bar{display:none!important}</style>
 <script id="tpl-publish">
 window.tplSync=async owner=>{window.isOwner=owner;const local=tput,demo=()=>sb.from('invitations');
 try{const r=await demo().select('slug,invitation_data').like('slug','demo-%');if(r.error)throw r.error;

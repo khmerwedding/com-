@@ -1025,7 +1025,7 @@ async function shrink(file,mx,q){const b=await createImageBitmap(file),r=Math.mi
 const toURL=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
 async function upload(file){
  const isImage=file.type.startsWith("image/");
- const blob=isImage?await shrink(file,2400,.92):file;
+ const blob=isImage?await shrink(file,1400,.82):file;
  if(!blob)throw Error("Could not process this file");
  const ext=isImage?"jpg":(file.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").toLowerCase();
  const path=OWNER_UID+"/"+crypto.randomUUID()+"."+ext;
@@ -1093,8 +1093,8 @@ $("#tg").onclick=()=>{if(link)window.open("https://t.me/share/url?url="+encodeUR
 async function route(){const q=new URLSearchParams(location.search).get("slug")||location.hash.slice(1),p=/^https?:$/.test(location.protocol)?location.pathname.replace(/\/$/,"").split("/").pop().replace(/^(admin|index|404)$/i,""):"";const h=(q||p).toLowerCase();if(!/^[a-z0-9]+([.-][a-z0-9]+)*$/.test(h)||/\.html?$/.test(h))return false;
  viewMode = true;
 document.body.classList.add("view");
-$("#inv").textContent = "Loading…";
- try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}return true}
+$("#inv").textContent = "Loading…";const w=document.createElement("div");w.textContent="កំពុង load សេចក្ដីអញ្ជើញ…";w.style.cssText="position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;text-align:center;background:#fbf6ee;color:#6b2a3c;font:18px system-ui,sans-serif";document.body.append(w);
+ try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}finally{w.remove()}return true}
 const DELK=["photo","gallery","intro","cine","khqr","fr","logo","music"];
 DELK.forEach(k=>{const inp=document.querySelector(`[data-f="${k}"]`);if(!inp)return;const lab=inp.closest("label"),b=document.createElement("button");b.textContent="Delete";b.dataset.del=k;b.hidden=true;b.onclick=()=>{d[k]=(k==="gallery"||k==="cine"||k==="intro")?[]:"";if(k==="music"&&aud){aud.pause();aud=null}inp.value="";keep();redraw();toast("Deleted")};lab.after(b)});
 function refreshDel(){DELK.forEach(k=>{const b=document.querySelector(`[data-del="${k}"]`);if(b){const v=d[k];b.hidden=!(Array.isArray(v)?v.length:v)}})}
@@ -1675,16 +1675,19 @@ if(error)throw error;if(!await open(data.user)){await sb.auth.signOut();msg.text
 })();
 </script>
 <script id="tpl-publish">
-window.tplSync=async owner=>{window.isOwner=owner;const local=tput,demo=()=>sb.from('invitations');
+window.tplSync=async owner=>{const heavy=o=>typeof o==='string'?o.startsWith('data:')&&o.length>30000:!!o&&typeof o==='object'&&Object.values(o).some(heavy);
+const lighten=async o=>{if(typeof o==='string'){if(!heavy(o))return o;const [h,b]=o.split(','),type=h.slice(5).split(';')[0],bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const u=await upload(new File([bytes],'f.'+(type.split('/')[1]||'bin').replace('mpeg','mp3'),{type}));if(u.startsWith('data:'))throw Error('picture upload was refused by Storage');return u}
+if(!o||typeof o!=='object')return o;const r=Array.isArray(o)?[]:{};for(const k in o)r[k]=await lighten(o[k]);return r};window.isOwner=owner;const local=tput,demo=()=>sb.from('invitations');
 try{const r=await demo().select('slug,invitation_data').like('slug','demo-%');if(r.error)throw r.error;
 const L=tget();for(const x of r.data){const {tname,v,...data}=x.invitation_data||{};if(!tname)continue;const t={name:tname,at:Date.now(),v:v||DATA_V,d:data},i=L.findIndex(o=>o.name===tname);if(i<0)L.push(t);else L[i]={...t,at:L[i].at}}
 local(L);tpls()}catch(e){console.error(e);toast('Could not load online templates: '+e.message)}
 if(!owner){const c=document.createElement('style');c.textContent='#tlist [data-a="del"],#tlist [data-a="upd"],#tlist [data-a="ren"]{display:none!important}';document.head.append(c);return}
 const find=async n=>{const f=await demo().select('slug').like('slug','demo-%').eq('invitation_data->>tname',n);if(f.error)throw f.error;return f.data};
 window.addFrontButtons();tput=L=>{const before=tget();for(const t of L){const o=before.find(x=>x.name===t.name);if(o&&o.d.front&&!t.d.front)t.d.front=o.d.front}if(!local(L))return false;
-(async()=>{try{for(const t of L){const o=before.find(x=>x.name===t.name);if(o&&JSON.stringify(o.d)===JSON.stringify(t.d))continue;
+(async()=>{try{for(const t of L){const o=before.find(x=>x.name===t.name);if(o&&JSON.stringify(o.d)===JSON.stringify(t.d)&&!heavy(t.d))continue;
 if(!confirm('Show "'+t.name+'" on the website? Everyone can see its text and photos.'))continue;
-const row={groom_name:t.d.groom||'',bride_name:t.d.bride||'',invitation_data:{...t.d,tname:t.name,v:t.v}},f=await find(t.name);
+toast('Uploading pictures…');t.d=await lighten(t.d);local(L);const row={groom_name:t.d.groom||'',bride_name:t.d.bride||'',invitation_data:{...t.d,tname:t.name,v:t.v}},f=await find(t.name);
 const s=f.length?await demo().update(row).eq('slug',f[0].slug).select('slug'):await demo().insert({...row,owner_id:OWNER_UID,slug:'demo-'+Date.now().toString(36),wedding_date:t.d.when||null}).select('slug');
 if(s.error||!s.data.length)throw s.error||Error('not saved');toast('Saved online')}
 for(const o of before){if(L.some(x=>x.name===o.name))continue;for(const x of await find(o.name)){const s=await demo().delete().eq('slug',x.slug);if(s.error)throw s.error}}

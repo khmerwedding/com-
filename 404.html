@@ -1090,7 +1090,7 @@ const base=(d.linkbase||"").trim();link=base?base.replace(/\/*$/,"/")+slug:"http
 };
 $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Copied")}catch(e){$("#link").select();toast("Copy the selected link")}};
 $("#tg").onclick=()=>{if(link)window.open("https://t.me/share/url?url="+encodeURIComponent(link),"_blank")};
-async function route(){const q=new URLSearchParams(location.search).get("slug")||location.hash.slice(1),p=/^https?:$/.test(location.protocol)?location.pathname.replace(/\/$/,"").split("/").pop():"";const h=(q||p).toLowerCase();if(!/^[a-z0-9]+([.-][a-z0-9]+)*$/.test(h)||/\.html?$/.test(h))return false;
+async function route(){const q=new URLSearchParams(location.search).get("slug")||location.hash.slice(1),p=/^https?:$/.test(location.protocol)?location.pathname.replace(/\/$/,"").split("/").pop().replace(/^(admin|index|404)$/i,""):"";const h=(q||p).toLowerCase();if(!/^[a-z0-9]+([.-][a-z0-9]+)*$/.test(h)||/\.html?$/.test(h))return false;
  viewMode = true;
 document.body.classList.add("view");
 $("#inv").textContent = "Loading…";

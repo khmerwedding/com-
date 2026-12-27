@@ -711,8 +711,8 @@ body.view #luxui{display:none}
 <style>/* no lines around the date */
 body #stage#stage#stage .inv .cin .cin-copy>p,body #stage#stage#stage .inv .cin .cin-copy>p::before,body #stage#stage#stage .inv .cin .cin-copy>p::after{border-top:0!important;border-bottom:0!important}
 </style>
-</head>
-<body><div id="ld" style="position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#fbf6ee;color:#6b2a3c;font:18px system-ui,sans-serif">កំពុង load…</div><script>addEventListener("DOMContentLoaded",function(){var l=document.getElementById("ld");if(l)l.remove()});setTimeout(function(){var l=document.getElementById("ld");if(l)l.remove()},8000)</script>
+<style>body.view,body.view .stage{background:#fbf6ee!important}</style></head>
+<body><div id="ld" style="position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#fbf6ee;color:#6b2a3c;font:18px system-ui,sans-serif">កំពុង load…</div><script>addEventListener("DOMContentLoaded",function(){var l=document.getElementById("ld");if(l&&!window.__routing)l.remove()});setTimeout(function(){var l=document.getElementById("ld");if(l)l.remove()},20000)</script>
 <div id="app">
 <div id="ed">
  <div class="tabs" role="tablist"><button id="tb-text" class="on" role="tab">Edit text</button><button id="tb-card" role="tab">Edit card design</button></div>
@@ -1087,10 +1087,10 @@ const base=(d.linkbase||"").trim();link=base?base.replace(/\/*$/,"/")+slug:"http
 $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Copied")}catch(e){$("#link").select();toast("Copy the selected link")}};
 $("#tg").onclick=()=>{if(link)window.open("https://t.me/share/url?url="+encodeURIComponent(link),"_blank")};
 async function route(){const q=new URLSearchParams(location.search).get("slug")||location.hash.slice(1),p=/^https?:$/.test(location.protocol)?location.pathname.replace(/\/$/,"").split("/").pop().replace(/^(admin|index|404)$/i,""):"";const h=(q||p).toLowerCase();if(!/^[a-z0-9]+([.-][a-z0-9]+)*$/.test(h)||/\.html?$/.test(h))return false;
- viewMode = true;
+ window.__routing=1;viewMode = true;
 document.body.classList.add("view");
-$("#inv").textContent = "Loading…";const w=document.createElement("style");w.textContent="html,body{background:#fbf6ee!important}#inv{visibility:hidden}";document.head.append(w);
- try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}finally{w.remove();if(parent!==window)parent.postMessage("inv-ready",location.origin)}return true}
+$("#inv").textContent = "Loading…";const w=document.createElement("style");w.textContent="html,body,.stage{background:#fbf6ee!important}#inv,#cv{visibility:hidden}";document.head.append(w);
+ try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}finally{w.remove();requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById("ld")?.remove()));if(parent!==window)parent.postMessage("inv-ready",location.origin)}return true}
 const DELK=["photo","gallery","intro","cine","khqr","fr","logo","music"];
 DELK.forEach(k=>{const inp=document.querySelector(`[data-f="${k}"]`);if(!inp)return;const lab=inp.closest("label"),b=document.createElement("button");b.textContent="Delete";b.dataset.del=k;b.hidden=true;b.onclick=()=>{d[k]=(k==="gallery"||k==="cine"||k==="intro")?[]:"";if(k==="music"&&aud){aud.pause();aud=null}inp.value="";keep();redraw();toast("Deleted")};lab.after(b)});
 function refreshDel(){DELK.forEach(k=>{const b=document.querySelector(`[data-del="${k}"]`);if(b){const v=d[k];b.hidden=!(Array.isArray(v)?v.length:v)}})}

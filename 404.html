@@ -39,7 +39,7 @@ button.pri{background:var(--ui-ac);color:var(--ui-ac-tx);border-color:var(--ui-a
 .pane{display:flex;flex-direction:column;gap:14px}.pane[hidden]{display:none}
 #pv{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:10px}
 body.view #app{display:block;padding:0;max-width:none}body.view #ed,body.view #tools{display:none}body.view #pv{position:static}
-.stage{position:relative;width:min(100%,380px);aspect-ratio:9/16;max-height:82vh;border-radius:26px;overflow:hidden;box-shadow:0 12px 40px #0006;container-type:inline-size;touch-action:pan-y;background:#091b34}
+.stage{position:relative;width:min(100%,380px);aspect-ratio:9/16;max-height:82vh;border-radius:26px;overflow:hidden;box-shadow:0 12px 40px #0006;container-type:inline-size;touch-action:pan-y;background:#fbf6ee}
 body.view .stage{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 .tools2{position:absolute;right:10px;bottom:10px;z-index:40;display:flex;flex-direction:column;gap:8px}
@@ -170,7 +170,7 @@ body.view .stage{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;bor
 .ref-bottom{clip-path:polygon(0 100%,0 97%,44% 48%,50% 46%,56% 48%,100% 97%,100% 100%);background:linear-gradient(0deg,#111c38,#344a74)}
 .ref-flap{position:absolute;inset:0;z-index:5;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.18,.7,.12,1);pointer-events:none}
 .ref-ff,.ref-fl{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,88% 23%,76% 42%,62% 60%,50% 72%,38% 60%,24% 42%,12% 23%);backface-visibility:hidden}
-.ref-ff{background:linear-gradient(155deg,#304a72,#172d50 65%,#091b34);filter:drop-shadow(0 4px 3px #070d22aa)}.ref-ff:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,rgba(255,240,180,.24) 50%,transparent 64%);background-size:240% 100%;animation:gl 5.8s ease-in-out infinite}
+.ref-ff{background:linear-gradient(155deg,#304a72,#172d50 65%,#fbf6ee);filter:drop-shadow(0 4px 3px #070d22aa)}.ref-ff:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,rgba(255,240,180,.24) 50%,transparent 64%);background-size:240% 100%;animation:gl 5.8s ease-in-out infinite}
 @keyframes gl{0%,24%{background-position:150% 0}55%,100%{background-position:-160% 0}}
 .ref-fl{transform:rotateY(180deg);background:#c7a665;box-shadow:inset 0 0 0 8px #24385b}
 .ref-seal{position:absolute;z-index:7;left:42%;top:53%;width:16%;aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff2b9,#dfb653 40%,#91601c 78%,#e2c26f);border:3px double #f9e1a0;box-shadow:0 4px 12px #0009,0 0 18px #dfb85a75;animation:sg 3.2s ease-in-out infinite;transition:transform .65s,opacity .65s}
@@ -711,8 +711,8 @@ body.view #luxui{display:none}
 <style>/* no lines around the date */
 body #stage#stage#stage .inv .cin .cin-copy>p,body #stage#stage#stage .inv .cin .cin-copy>p::before,body #stage#stage#stage .inv .cin .cin-copy>p::after{border-top:0!important;border-bottom:0!important}
 </style>
-<style>body.view,body.view .stage{background:#fbf6ee!important}</style></head>
-<body><div id="ld" style="position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#fbf6ee;color:#6b2a3c;font:18px system-ui,sans-serif">កំពុង load…</div><script>addEventListener("DOMContentLoaded",function(){var l=document.getElementById("ld");if(l&&!window.__routing)l.remove()});setTimeout(function(){var l=document.getElementById("ld");if(l)l.remove()},20000)</script>
+<style>body.view,body.view .stage{background:#fbf6ee!important}</style><style>html.v{background:#fbf6ee}html.v body{visibility:hidden}</style><script>(function(){var h=document.documentElement,p=location.pathname.replace(/\/$/,"").split("/").pop();if(new URLSearchParams(location.search).get("slug")||location.hash.length>1||(/^https?:$/.test(location.protocol)&&p&&!/^(admin|index|404)$|\.html?$/i.test(p))){h.classList.add("v");setTimeout(function(){h.classList.remove("v")},20000)}})()</script></head>
+<body>
 <div id="app">
 <div id="ed">
  <div class="tabs" role="tablist"><button id="tb-text" class="on" role="tab">Edit text</button><button id="tb-card" role="tab">Edit card design</button></div>
@@ -841,7 +841,7 @@ const OWNER_UID="a5da53bd-7c38-49fe-bdbd-01bc6108eed9";
  const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):(()=>{const r={data:null,error:{message:"No connection to the online database. Reload to save or publish."}};const x=new Proxy(function(){},{get:(t,k)=>k==="then"?ok=>ok(r):x,apply:()=>x});return x})();
 const FONTS=["Moul", "Battambang", "Koulen", "Siemreap", "Bokor", "Moulpali", "Dangrek", "Hanuman", "Noto Serif Khmer", "Kantumruy Pro", "Taprom", "Content", "AKbalthom Kampuchearath", "AKbalthom KhmerHand [Version 3.00]", "AKbalthom KhmerNew [Version 3.00]", "AKbalthom Moul 1 Plus Version 1.10", "AKbalthom Moul 3 Version 1.10", "Angkor", "Battambang Bold", "Battambang-Regular", "Bayon", "Chenla", "Content-Regular", "Fasthand-Regular", "Freehand", "Hanuman UI", "Kantumruy-Bold", "Kantumruy-Regular", "KbeungThom-Regular", "Kdam Thmor", "Kh ABC HEAD 01", "KH ABC HEAD 07", "Kh Ang Chittbous", "Kh Ang FreeHand", "Kh Ang Kbach Seda", "Kh Ang MoulHand", "Kh Ang Penh", "Kh Ang Vihearsuor", "Kh Battambang", "Kh Bokor", "Kh Content", "Kh Fasthand", "Kh Freehand", "Kh Koulen", "Kh Metal Chrieng", "Kh Muol Pali", "Kh Muol", "Kh Siemreap", "Khla Regular", "Khmer Angkulileka v2", "Khmer Busra", "Khmer Kolab", "Khmer MEF1", "Khmer MEF2", "Khmer Mondulkiri [Version 7.100 2013]", "Khmer Mool1", "Khmer OS Bassac", "Khmer OS Battambang Bold", "Khmer OS Battambang", "Khmer OS Bokor", "Khmer OS Content Bold", "Khmer OS Content", "Khmer OS Dangrek", "Khmer OS Fasthand", "Khmer OS Freehand", "Khmer OS Kangrey", "Khmer OS Koulen", "Khmer OS Metalchrieng", "Khmer OS Moul", "Khmer OS Moulpali", "Khmer OS Muol", "Khmer OS New", "Khmer OS Siemreap", "Khmer OS System", "Khmer OS", "KhmerOSMoulLight", "Koh Santepheap Bold", "Koh Santepheap", "KST CKS Moul", "Mealea D1", "Metal", "NiDA Angkor Version 6.00", "NiDA Bayon Version 6.00", "NiDA Chenla Version 6.00", "NiDA Funan Version 6.00", "NiDA Preahvihear Version 6.00", "NiDA Sowannaphum Version 6.00", "NiDA Taprom Version 6.00", "Nokora-Bold", "Nokora-Regular", "NotoSansKhmer-Bold", "NotoSansKhmer-Regular", "NotoSerifKhmer-Bold", "NotoSerifKhmer-Regular", "OdorMeanChey", "OpenKhmerSchool-Regular", "Preahvihear", "Romnea", "SN Kh SONY Moul", "Suwannaphum", "Tlok"];
 const STYLES={rose:{n:"Burgundy envelope and cream",nv:"#f8f1e6",nv2:"#efe4d3",nv3:"#fdf9f1",gd2:"#a9771f",tx:"#5e1523",pn1:"#fffdf8",pn2:"#f4eadb"},royal:{n:"Royal navy and gold",nv:"#08182f",nv2:"#102744",nv3:"#1d3659",gd2:"#d9b15a",tx:"#f5e8c8",pn1:"#33456b",pn2:"#1a2948"},olive:{n:"Olive and gold",nv:"#192319",nv2:"#2c3924",nv3:"#596744",gd2:"#cdb478",tx:"#f5e7bf",pn1:"#3a4b30",pn2:"#223020"},burgundy:{n:"Burgundy and gold",nv:"#260610",nv2:"#4a0f1a",nv3:"#7a1c2b",gd2:"#d9b15a",tx:"#fbefd0",pn1:"#5f1524",pn2:"#330a12"},plum:{n:"Plum and gold",nv:"#1f0d1e",nv2:"#3a1a38",nv3:"#5b2a55",gd2:"#e0b878",tx:"#f8e8d0",pn1:"#4a2248",pn2:"#2a1128"},frame:{n:"Golden frame (cream)",nv:"#fff3c4",nv2:"#fbe7a1",nv3:"#fff8dc",gd2:"#b8860b",tx:"#5a3b0a",pn1:"#fff5cf",pn2:"#f7e3a0"},emerald:{n:"Emerald and gold",nv:"#07211a",nv2:"#0f3d30",nv3:"#1b5a47",gd2:"#d9b15a",tx:"#f5e8c8",pn1:"#1f5a48",pn2:"#0e3328"},black:{n:"Black and gold",nv:"#0a0a0a",nv2:"#1a1a1a",nv3:"#2b2b2b",gd2:"#d4af37",tx:"#f5ecd2",pn1:"#2a2a2a",pn2:"#141414"}};
-const FXN={hearts:["","Falling hearts"],butterflies:["","Flying butterflies"],petals:["","Falling petals"],leaves:["","Falling leaves"],stars:["","Sparkling stars"],glow:["","Glowing light"]};
+const FXN={hearts:["","Falling hearts"],petals:["","Falling petals"],leaves:["","Falling leaves"],stars:["","Sparkling stars"],glow:["","Glowing light"]};
 const TK={title:"Closing title",names:"Names",msg:"Invitation text",parents:"Parents",date:"Date line",place:"Place",store:"Store name"};
 const ANIMS=[["none","None"],["run","Running text"],["fall","Falling text"],["smoke","Smoke"],["float","Floating"],["fade","Fade in and out"]];
 const ICONS=['<path d="M5 23h22M8 20h16l-2 3H10zM10 16h12l2 4H8zM16 5v10M12 10l4-5 4 5M8 14l4-3M24 14l-4-3"/>','<path d="M16 24C6 20 7 13 16 7c9 6 10 13 0 17ZM16 24C6 25 3 19 4 15c4 0 8 2 12 9Zm0 0c10 1 13-5 12-9-4 0-8 2-12 9ZM8 27h16"/>','<path d="M12 12h8v13h-8zM16 12c-5-5 4-8 0-11 7 4 5 9 0 11ZM8 25h16M6 28h20"/>','<path d="M4 18c1 10 23 10 24 0H4ZM3 18h26M9 12c0-4 4-4 4-8M17 12c0-4 4-4 4-8M24 12c0-3 3-4 3-6"/>','<circle cx="16" cy="20" r="8"/><path d="m11 11 5-7 5 7-5 4-5-4ZM13 8h6M8 26h16"/>','<path d="M5 19c5 0 7 3 11 7 4-4 6-7 11-7M6 17l4-5 6 7 6-7 4 5M16 5v9M12 8l4-4 4 4M8 28h16"/>'];
@@ -856,7 +856,7 @@ story:"Our Love Story\nសេចក្ដីស្រឡាញ់របស់យ
 thanks:"សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសទាំងអស់ចូលរួមអបអរសាទរពិធីមង្គលការរបស់យើងខ្ញុំដោយក្ដីសោមនស្សរីករាយ។",
 map:"",phone:"",tg:"",fb:"",khqrName:"",store:"",photo:"",logo:"",bg:"",bgo:60,cine:[],gallery:[],khqr:"",music:"",
 sh:{env:1,cine:1,photo:1,countdown:1,program:1,gallery:1,khqr:1,location:1,contact:1,frame:1,frameimg:0},fr:"",cover:"",cvz:100,cvx:50,cvy:40,cvt:"",cvg:"",cvb:"",cvplay:1,intro:[],lang:"km",en:{title:"The Wedding Ceremony",lead:"Distinguished guests, ladies and gentlemen, you are warmly invited to join us in celebrating the wedding of our son and daughter, and to give us your blessings.",thanks:"We warmly invite all our honored guests to celebrate our wedding day with joy.",story:"Our Love Story\nOur love story\nThe beautiful love we share\n\nTogether Forever\nFrom this day forward\nSharing life with love and happiness\n\nWedding Day\nOur wedding day\n\n\nWith Love\nYou are invited\nTo witness this meaningful day with us"},shape:"arch",gap:100,pal:{nv:"#08182f",nv2:"#102744",nv3:"#1d3659",gd2:"#d9b15a",tx:"#f5e8c8",pn1:"#33456b",pn2:"#1a2948"},
-fx:{hearts:0,butterflies:1,petals:0,leaves:0,stars:1,glow:0},trail:1,speed:100,qty:8,fsize:100,
+fx:{hearts:0,butterflies:0,petals:0,leaves:0,stars:1,glow:0},trail:1,speed:100,qty:8,fsize:100,
 T:{title:{...T0,a:"smoke",dur:2.5,dl:.3,dir:"down"},names:{...T0},msg:{...T0},parents:{...T0},date:{...T0},place:{...T0},store:{...T0}}};
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const lines=s=>String(s||"").split("\n").map(esc).join("<br>");
@@ -960,14 +960,12 @@ function size(){const r=$("#stage").getBoundingClientRect(),dp=Math.min(1.5,devi
 new ResizeObserver(size).observe($("#stage"));size();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function mk(t,init){const base=t==="butterflies"?26:t==="glow"?30:t==="stars"?14:18;return{t,x:rnd(0,W),y:init?rnd(0,H):(t==="butterflies"||t==="stars"||t==="glow"?rnd(0,H):-30),s:base*(d.fsize/100)*rnd(.6,1.3),r:rnd(0,6.28),vr:rnd(-1,1),ph:rnd(0,6.28),v:rnd(35,75),a:rnd(.55,1)}}
-function butterfly(s,flap){const g=cx.createLinearGradient(-s,-s,s,s);g.addColorStop(0,"#f8e7ad");g.addColorStop(1,"#b58a39");cx.fillStyle=g;cx.strokeStyle="#fff3bb9c";cx.lineWidth=1;
- for(const sx of[1,-1]){cx.save();cx.scale(sx*(.2+flap*.8),1);cx.beginPath();cx.ellipse(s*.45,-s*.15,s*.45,s*.7,.4,0,6.3);cx.fill();cx.stroke();cx.restore()}
- cx.fillStyle="#68532e";cx.fillRect(-1,-s*.5,2,s)}
+
 function frame(ts){requestAnimationFrame(frame);if(ts-lastT<30)return;const dt=Math.min(.05,(ts-lastT)/1e3||.016);lastT=ts;const k=dt*d.speed/100,T=ts/1e3;cx.clearRect(0,0,W,H);
  for(const t of Object.keys(FXN)){const on=d.fx[t]&&d.qty>0,n=P.filter(p=>p.t===t);if(!on){P=P.filter(p=>p.t!==t);continue}
   if(n.length<d.qty&&Math.random()<.2)P.push(mk(t,n.length<1||Math.random()<.5));else if(n.length>d.qty){const x=n[0];P=P.filter(p=>p!==x)}}
  for(const p of P){const t=p.t;let al=p.a;cx.save();
-  if(t==="butterflies"){p.x+=Math.sin(T*.7+p.ph)*38*k;p.y+=(Math.cos(T*.9+p.ph)*26-8)*k;if(p.y<-30)p.y=H+20;if(p.x<-30)p.x=W+20;if(p.x>W+30)p.x=-20;cx.globalAlpha=.8;cx.translate(p.x,p.y);cx.rotate(Math.sin(T*.7+p.ph)*.3);butterfly(p.s*.8,Math.abs(Math.sin(T*9+p.ph)));cx.restore();continue}
+  
   if(t==="stars"||t==="glow"){p.y-=(t==="glow"?9:0)*k;if(p.y<-30)p.y=H+20;al=(.5+.5*Math.sin(T*(t==="glow"?1:2.4)+p.ph))*p.a;cx.translate(p.x,p.y);cx.rotate(p.r+=p.vr*k*.3)}
   else{p.y+=p.v*k;p.x+=Math.sin(T*1.1+p.ph)*28*k;p.r+=p.vr*k;if(p.y>H+30){p.y=-30;p.x=rnd(0,W)}cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(Math.cos(T*1.5+p.ph)*.4+.7,1)}
   cx.globalAlpha=al;
@@ -1087,10 +1085,10 @@ const base=(d.linkbase||"").trim();link=base?base.replace(/\/*$/,"/")+slug:"http
 $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Copied")}catch(e){$("#link").select();toast("Copy the selected link")}};
 $("#tg").onclick=()=>{if(link)window.open("https://t.me/share/url?url="+encodeURIComponent(link),"_blank")};
 async function route(){const q=new URLSearchParams(location.search).get("slug")||location.hash.slice(1),p=/^https?:$/.test(location.protocol)?location.pathname.replace(/\/$/,"").split("/").pop().replace(/^(admin|index|404)$/i,""):"";const h=(q||p).toLowerCase();if(!/^[a-z0-9]+([.-][a-z0-9]+)*$/.test(h)||/\.html?$/.test(h))return false;
- window.__routing=1;viewMode = true;
+ viewMode = true;
 document.body.classList.add("view");
-$("#inv").textContent = "Loading…";const w=document.createElement("style");w.textContent="html,body,.stage{background:#fbf6ee!important}#inv,#cv{visibility:hidden}";document.head.append(w);
- try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}finally{w.remove();requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById("ld")?.remove()));if(parent!==window)parent.postMessage("inv-ready",location.origin)}return true}
+const w=document.createElement("style");w.textContent="html,body,.stage{background:#fbf6ee!important}#inv,#cv{visibility:hidden}";document.head.append(w);
+ try{const {data,error}=await sb.from("invitations").select("invitation_data").eq("slug",h).maybeSingle();if(error||!data){$("#inv").textContent="Invitation not found.";return true}d=merge(data.invitation_data);lang=d.lang||"km";editLang=lang;syncLang();draw()}catch(e){$("#inv").textContent="Could not load the invitation."}finally{w.remove();document.documentElement.classList.remove("v");if(parent!==window)parent.postMessage("inv-ready",location.origin)}return true}
 const DELK=["photo","gallery","intro","cine","khqr","fr","logo","music"];
 DELK.forEach(k=>{const inp=document.querySelector(`[data-f="${k}"]`);if(!inp)return;const lab=inp.closest("label"),b=document.createElement("button");b.textContent="Delete";b.dataset.del=k;b.hidden=true;b.onclick=()=>{d[k]=(k==="gallery"||k==="cine"||k==="intro")?[]:"";if(k==="music"&&aud){aud.pause();aud=null}inp.value="";keep();redraw();toast("Deleted")};lab.after(b)});
 function refreshDel(){DELK.forEach(k=>{const b=document.querySelector(`[data-del="${k}"]`);if(b){const v=d[k];b.hidden=!(Array.isArray(v)?v.length:v)}})}
